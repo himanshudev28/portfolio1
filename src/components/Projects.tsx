@@ -19,7 +19,7 @@ const PROJECTS = [
     featured: true,
     glowColor: 'rgba(244,63,94,0.18)',
     overlayFrom: 'from-rose-500/[0.06]',
-    overlayTo: 'to-violet-500/[0.04]',
+    overlayTo: 'to-amber-500/[0.03]',
     hoverBorder: 'hover:border-rose-500/30',
   },
   {

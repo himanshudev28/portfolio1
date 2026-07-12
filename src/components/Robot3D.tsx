@@ -1,6 +1,7 @@
 import { useRef, Suspense, type RefObject } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Sparkles, MeshDistortMaterial } from '@react-three/drei'
+import { useReducedMotion } from 'framer-motion'
 import * as THREE from 'three'
 
 /* ── Shared material factory ────────────────────────────────────────────────── */
@@ -15,8 +16,10 @@ function kneeAccent(){ return { color:'#E11D48', metalness:0.2, roughness:0.45, 
 function Head({ headRef }: { headRef: RefObject<THREE.Group> }) {
   const visorRef = useRef<THREE.MeshStandardMaterial>(null)
   const antRef   = useRef<THREE.Mesh>(null)
+  const reduced  = useReducedMotion()
 
   useFrame(({ clock, pointer }) => {
+    if (reduced) return
     const t = clock.elapsedTime
     if (headRef.current) {
       headRef.current.rotation.y += (pointer.x * 0.45 - headRef.current.rotation.y) * 0.07
@@ -235,14 +238,17 @@ function Leg({ side }: { side: 1 | -1 }) {
 /* ── Orbit ring ────────────────────────────────────────────────────────────── */
 function OrbitRing() {
   const ringRef = useRef<THREE.Mesh>(null)
+  const reduced = useReducedMotion()
   useFrame(({ clock }) => {
+    if (reduced) return
     if (ringRef.current) {
       ringRef.current.rotation.z = clock.elapsedTime * 0.6
       ringRef.current.rotation.x = Math.PI / 2 + Math.sin(clock.elapsedTime * 0.3) * 0.2
     }
   })
+  // Static default lies the ring flat so it reads correctly with motion disabled.
   return (
-    <mesh ref={ringRef} position={[0, -0.3, 0]}>
+    <mesh ref={ringRef} position={[0, -0.3, 0]} rotation={[Math.PI / 2, 0, 0]}>
       <torusGeometry args={[3.8, 0.022, 8, 80]} />
       <meshBasicMaterial color="#E11D48" transparent opacity={0.25} />
     </mesh>
@@ -255,8 +261,10 @@ function Robot() {
   const headRef  = useRef<THREE.Group>(null)
   const lArmRef  = useRef<THREE.Group>(null)
   const rArmRef  = useRef<THREE.Group>(null)
+  const reduced  = useReducedMotion()
 
   useFrame(({ clock, pointer }) => {
+    if (reduced) return
     const t = clock.elapsedTime
     if (!robotRef.current) return
 
@@ -288,7 +296,9 @@ function Robot() {
 /* ── Ground glow ───────────────────────────────────────────────────────────── */
 function GroundGlow() {
   const ref = useRef<THREE.Mesh>(null)
+  const reduced = useReducedMotion()
   useFrame(({ clock }) => {
+    if (reduced) return
     if (ref.current) {
       (ref.current.material as THREE.MeshBasicMaterial).opacity =
         0.15 + Math.sin(clock.elapsedTime * 0.8) * 0.06
@@ -304,6 +314,7 @@ function GroundGlow() {
 
 /* ── Scene ─────────────────────────────────────────────────────────────────── */
 function Scene() {
+  const reduced = useReducedMotion()
   return (
     <>
       <ambientLight intensity={1.4} color="#1A0808" />
@@ -316,7 +327,7 @@ function Scene() {
         count={90}
         scale={5.5}
         size={0.9}
-        speed={0.35}
+        speed={reduced ? 0 : 0.35}
         color="#FB7185"
         opacity={0.45}
       />

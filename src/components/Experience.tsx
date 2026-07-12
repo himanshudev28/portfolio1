@@ -18,7 +18,7 @@ const EXP = [
     company: 'Edunet Foundation',
     role:    'AI Azure Virtual Intern',
     context: 'Microsoft + AICTE · Remote',
-    color:   'bg-violet-500',
+    color:   'bg-rose-500',
     points: [
       'Completed 4-week structured virtual internship on AI and Microsoft Azure',
       'Hands-on exposure to Azure AI services and core machine learning concepts',
@@ -29,7 +29,7 @@ const EXP = [
     company: 'EduSkills · AICTE',
     role:    'Web Full Stack Developer Intern',
     context: 'Virtual · Remote',
-    color:   'bg-amber-500',
+    color:   'bg-rose-500',
     points: [
       'Built interactive and responsive web applications with HTML, CSS, and JavaScript',
       'Strengthened full-stack web development fundamentals through practical challenges',

@@ -9,7 +9,7 @@ export default function Footer() {
           Built with{' '}
           <span className="text-rose-400/80">React</span>
           {' · '}
-          <span className="text-violet-400/80">Three.js</span>
+          <span className="text-rose-300/80">Three.js</span>
           {' · '}
           <span className="text-amber-400/80">Framer Motion</span>
         </span>

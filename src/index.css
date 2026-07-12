@@ -8,8 +8,6 @@
   --rose:        #F43F5E;
   --rose-mid:    #FB7185;
   --rose-glow:   rgba(244, 63, 94, 0.18);
-  --violet:      #8B5CF6;
-  --violet-glow: rgba(139, 92, 246, 0.12);
   --gold:        #F59E0B;
 
   /* SINGH outlined-text stroke */
@@ -23,7 +21,7 @@
   --bg-hover:   33 33 33;
   --ink:        242 238 232;
   --ink-sub:    140 136 128;
-  --ink-muted:  74 70 64;
+  --ink-muted:  131 125 116;   /* lifted from 74/70/64 → ~4.9:1 on charcoal (WCAG AA for micro-labels) */
 }
 
 /* ── Light theme overrides ── */
@@ -37,12 +35,16 @@ html.light {
   --bg-hover:   228 227 224;
   --ink:        14 11 8;
   --ink-sub:    80 74 70;
-  --ink-muted:  152 146 140;
+  --ink-muted:  110 104 98;    /* darkened from 152/146/140 → ~5.3:1 on warm paper (WCAG AA) */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+/* Even line breaks on headings, fewer orphans in prose */
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
 
 body {
   font-family: 'Inter', system-ui, sans-serif;
@@ -121,7 +123,7 @@ html.light .glass {
   padding: 1px;
   background: linear-gradient(135deg,
     rgba(244,63,94,0.45) 0%,
-    rgba(139,92,246,0.25) 50%,
+    rgba(245,158,11,0.22) 50%,
     rgba(244,63,94,0.08) 100%);
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
@@ -170,7 +172,7 @@ html.light .glass {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.65rem;
   letter-spacing: 0.04em;
-  color: #6B6560;
+  color: rgb(var(--ink-sub));
   background: rgba(255,255,255,0.03);
   border: 1px solid rgba(255,255,255,0.06);
   padding: 4px 10px;
@@ -241,6 +243,7 @@ html.light .tag:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;

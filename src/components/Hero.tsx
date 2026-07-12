@@ -31,7 +31,7 @@ export default function Hero() {
                         bg-rose-900/[0.13]" />
         <div className="blob absolute bottom-[-10%] left-[-5%]
                         w-[500px] h-[500px]
-                        bg-violet-900/[0.09]" />
+                        bg-amber-900/[0.07]" />
         <div className="blob absolute top-[40%] left-[30%]
                         w-[300px] h-[300px]
                         bg-rose-800/[0.06]" />
@@ -106,7 +106,7 @@ export default function Hero() {
                            bg-rose-500 text-white font-medium text-[0.88rem]
                            hover:bg-rose-400
                            hover:shadow-[0_8px_32px_rgba(244,63,94,0.55)]
-                           transition-all duration-250 active:scale-95"
+                           transition-all duration-300 active:scale-95"
               >
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
                   <path d="M17 8l4 4-4 4M3 12h18" />
@@ -118,7 +118,7 @@ export default function Hero() {
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full
                            border border-white/10 text-ink-sub font-medium text-[0.88rem]
                            hover:border-rose-500/40 hover:text-rose-400 hover:bg-rose-950/20
-                           transition-all duration-250"
+                           transition-all duration-300"
               >
                 Get In Touch
               </a>
@@ -144,12 +144,13 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          {/* ── RIGHT: 3D robot + floating cards ── */}
+          {/* ── RIGHT: 3D robot + floating cards (decorative) ── */}
           <div className="relative flex-shrink-0
                           w-full max-w-[260px] mx-auto h-[240px]
                           sm:max-w-[320px] sm:h-[280px]
                           lg:max-w-none lg:w-[400px] xl:w-[480px]
-                          lg:h-[500px] xl:h-[540px]">
+                          lg:h-[500px] xl:h-[540px]"
+               aria-hidden="true">
 
             {/* Robot */}
             <motion.div

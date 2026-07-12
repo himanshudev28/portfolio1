@@ -17,8 +17,8 @@ const ITEMS = [
   },
   {
     emoji:   '💡',
-    accent:  'from-violet-500/20 to-blue-500/10 border-violet-500/20',
-    iconBg:  'bg-violet-500/15 text-violet-400',
+    accent:  'from-rose-500/20 to-rose-400/10 border-rose-500/20',
+    iconBg:  'bg-rose-500/15 text-rose-400',
     title:   'IIC Creative Lead',
     desc:    'Delivered digital content, UI/UX direction, and video editing for the Innovation and Incubation Cell.',
   },

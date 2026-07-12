@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-12T00:00:00.000Z",
+  "title": "Design System: Himanshu Singh — Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "rose": { "role": "primary", "displayName": "Coral Rose", "canonical": "#F43F5E", "tonalRamp": ["#3A0E17", "#5C1624", "#8A2033", "#B82B45", "#F43F5E", "#FB7185", "#FDA4AF", "#FECDD3"] },
+      "rose-lit": { "role": "primary", "displayName": "Lit Rose", "canonical": "#FB7185", "tonalRamp": ["#3A0E17", "#5C1624", "#8A2033", "#C4183C", "#F43F5E", "#FB7185", "#FDA4AF", "#FFE4E9"] },
+      "gold": { "role": "secondary", "displayName": "Signal Gold", "canonical": "#F59E0B", "tonalRamp": ["#3B2604", "#5E3C07", "#8A570A", "#C2790D", "#F59E0B", "#FBBF4D", "#FCD588", "#FDE9C2"] },
+      "signal-green": { "role": "tertiary", "displayName": "Signal Green", "canonical": "#4ADE80", "tonalRamp": ["#0D3B1F", "#125A2E", "#178643", "#25B85C", "#4ADE80", "#7CE9A2", "#A8F0C1", "#D3F8E0"] },
+      "bg-base": { "role": "neutral", "displayName": "Charcoal Base", "canonical": "#0F0F0F", "tonalRamp": ["#080808", "#0F0F0F", "#141414", "#1C1C1C", "#212121", "#2B2B2B", "#3A3A3A", "#4A4A4A"] },
+      "ink": { "role": "neutral", "displayName": "Warm Ink", "canonical": "#F2EEE8", "tonalRamp": ["#4A4640", "#605B54", "#8C8880", "#A9A49B", "#C7C2B9", "#E0DBD3", "#F2EEE8", "#FBF9F6"] },
+      "paper-base": { "role": "neutral", "displayName": "Warm Paper", "canonical": "#FCFBF9", "tonalRamp": ["#0E0B08", "#2A2621", "#55504C", "#8B857E", "#B8B2AA", "#E4E2DE", "#F8F7F5", "#FCFBF9"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display (Syne 800)", "purpose": "Hero split-name wordmark only." },
+      "headline": { "displayName": "Headline (Syne 700)", "purpose": "Section headlines." },
+      "title": { "displayName": "Title (Syne 700)", "purpose": "Project and card titles." },
+      "body": { "displayName": "Body (Inter)", "purpose": "Descriptions and prose; measure kept under 75ch." },
+      "label": { "displayName": "Label (JetBrains Mono)", "purpose": "Kickers, tags, stat units, nav links — short uppercase strings only." }
+    },
+    "shadows": [
+      { "name": "glow-cta", "value": "0 8px 32px rgba(244,63,94,0.55)", "purpose": "Primary button hover — the CTA switches a light on." },
+      { "name": "glow-card", "value": "0 0 60px var(--glow), 0 20px 50px rgba(0,0,0,0.6)", "purpose": "Project card hover, paired with -translate-y-1 lift. --glow is per-card." },
+      { "name": "glow-contact", "value": "0 12px 40px rgba(244,63,94,0.25)", "purpose": "Email CTA hover — softer, wider coral wash." },
+      { "name": "glass-nav", "value": "inset 0 1px 0 rgba(255,255,255,0.14), inset 0 -1px 0 rgba(0,0,0,0.25), 0 8px 40px rgba(0,0,0,0.55), 0 0 0 1px rgba(244,63,94,0.06)", "purpose": "Scrolled nav pill — frosted glass with a lit top edge and rose ring." }
+    ],
+    "motion": [
+      { "name": "ease-signature", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "The house ease-out for reveals, nav entrance, and staggered lists." },
+      { "name": "breathe", "value": "breathe 2.4s ease-in-out infinite", "purpose": "Pulsing status/availability dots." },
+      { "name": "ticker", "value": "ticker 28s linear infinite", "purpose": "Seamless tech marquee strip." },
+      { "name": "floatY", "value": "floatY 5s ease-in-out infinite", "purpose": "Floating hero badges drift." },
+      { "name": "liquid-drift", "value": "liquidDrift 1.4s cubic-bezier(0.4,0,0.2,1) forwards", "purpose": "One-shot shimmer sweep across the nav pill on mouse-enter." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The coral pill CTA (View My Work, Hire Me). Solid accent, white text, coral glow + tactile press on interaction.",
+      "html": "<a href=\"#work\" class=\"ds-btn-primary\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" width=\"14\" height=\"14\"><path d=\"M17 8l4 4-4 4M3 12h18\"/></svg>View My Work</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 9999px; background: #F43F5E; color: #fff; font-family: Inter, system-ui, sans-serif; font-weight: 500; font-size: 0.88rem; text-decoration: none; transition: background 0.25s, box-shadow 0.25s, transform 0.1s; } .ds-btn-primary:hover { background: #FB7185; box-shadow: 0 8px 32px rgba(244,63,94,0.55); } .ds-btn-primary:active { transform: scale(0.95); } .ds-btn-primary:focus-visible { outline: 2px solid #FB7185; outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary pill (Get In Touch). Hairline border, sub-ink text, warms to coral on hover.",
+      "html": "<a href=\"#contact\" class=\"ds-btn-ghost\">Get In Touch</a>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 9999px; background: transparent; border: 1px solid rgba(255,255,255,0.10); color: #8C8880; font-family: Inter, system-ui, sans-serif; font-weight: 500; font-size: 0.88rem; text-decoration: none; transition: color 0.25s, border-color 0.25s, background 0.25s; } .ds-btn-ghost:hover { color: #FB7185; border-color: rgba(244,63,94,0.40); background: rgba(244,63,94,0.09); }"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "card-project",
+      "description": "Bento project card. Flat charcoal at rest; lifts and glows coral on hover.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-head\"><span class=\"ds-card-num\">01</span><h3 class=\"ds-card-title\">SeatSync</h3><span class=\"ds-card-badge\">Team · Live</span></div><p class=\"ds-card-desc\">Full-stack event ticketing with real-time seat selection and a complete admin dashboard.</p></article>",
+      "css": ".ds-card { position: relative; display: block; background: #141414; border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; padding: 32px; --glow: rgba(244,63,94,0.18); transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; } .ds-card:hover { transform: translateY(-4px); border-color: rgba(244,63,94,0.30); box-shadow: 0 0 60px var(--glow), 0 20px 50px rgba(0,0,0,0.6); } .ds-card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; } .ds-card-num { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.14em; color: #4A4640; } .ds-card-title { font-family: Syne, sans-serif; font-weight: 700; font-size: 1.35rem; letter-spacing: -0.01em; color: #F2EEE8; margin: 0; } .ds-card-badge { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; color: #4ADE80; background: rgba(74,222,128,0.10); border: 1px solid rgba(74,222,128,0.20); padding: 4px 10px; border-radius: 5px; } .ds-card-desc { font-family: Inter, sans-serif; font-size: 0.88rem; line-height: 1.8; color: #8C8880; margin: 0; }"
+    },
+    {
+      "name": "Tech Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Small mono pill for tech stack. Warms to coral on hover.",
+      "html": "<span class=\"ds-tag\">TypeScript</span>",
+      "css": ".ds-tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; letter-spacing: 0.04em; color: #6B6560; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); padding: 4px 10px; border-radius: 5px; transition: color 0.2s, border-color 0.2s; } .ds-tag:hover { color: #FB7185; border-color: rgba(244,63,94,0.35); }"
+    },
+    {
+      "name": "Section Kicker",
+      "kind": "custom",
+      "refersTo": "chip-section",
+      "description": "The one sanctioned kicker — a mono uppercase label with a leading coral hairline.",
+      "html": "<span class=\"ds-kicker\">Selected Work</span>",
+      "css": ".ds-kicker { display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: #FB7185; } .ds-kicker::before { content: ''; display: block; width: 20px; height: 1px; background: #F43F5E; }"
+    },
+    {
+      "name": "Nav Pill",
+      "kind": "nav",
+      "refersTo": "nav-pill",
+      "description": "Floating frosted-glass navigation pill with mono links and a coral Hire Me CTA.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-logo\" href=\"#\">HS</a><a class=\"ds-nav-link\" href=\"#work\">Work</a><a class=\"ds-nav-link\" href=\"#about\">About</a><a class=\"ds-nav-cta\" href=\"#contact\">Hire Me</a></nav>",
+      "css": ".ds-nav { display: inline-flex; align-items: center; gap: 4px; padding: 8px; border-radius: 9999px; background: rgba(8,8,8,0.65); backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%); border: 1px solid rgba(255,255,255,0.11); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 8px 40px rgba(0,0,0,0.55); } .ds-nav-logo { font-family: Syne, sans-serif; font-weight: 700; font-size: 0.875rem; padding: 6px 16px; background: linear-gradient(135deg, #FDA4AF, #F43F5E); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; } .ds-nav-link { font-family: 'JetBrains Mono', monospace; font-size: 0.67rem; letter-spacing: 0.09em; text-transform: uppercase; color: #8C8880; padding: 6px 16px; border-radius: 9999px; text-decoration: none; transition: color 0.2s, background 0.2s; } .ds-nav-link:hover { color: #F2EEE8; background: rgba(255,255,255,0.06); } .ds-nav-cta { font-family: 'JetBrains Mono', monospace; font-size: 0.67rem; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; background: #F43F5E; padding: 6px 16px; border-radius: 9999px; text-decoration: none; transition: background 0.2s, box-shadow 0.2s; } .ds-nav-cta:hover { background: #FB7185; box-shadow: 0 4px 20px rgba(244,63,94,0.55); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The After-Hours Arcade",
+    "overview": "A portfolio built at night. The surface is near-black charcoal, and everything that matters glows — a coral-rose accent that behaves like light, not paint. A procedural 3D robot idles in the hero, floating badges drift, a tech marquee tickers past, and a shimmer sweeps the nav pill on hover. The energy is playful and inventive: a creative engineer showing they build things that feel alive. The design is itself the argument — 'a creative engineer, not a generic dev.' The system runs on one strong idea — coral light on charcoal — and refuses to hedge it, staying disciplined and dark so the accent reads as radiance.",
+    "keyCharacteristics": [
+      "Coral-rose (#F43F5E) treated as light — glows, edge lines, gradient fills — on a pure charcoal base.",
+      "Motion is structural: 3D robot, parallax, floating badges, hover glows, marquee.",
+      "Syne display + Inter body + JetBrains Mono labels; pills and generous radii.",
+      "Dark by default, with a full warm-paper light theme (never cream).",
+      "Bento project grid: one featured card spans two columns; the rest read as a set."
+    ],
+    "rules": [
+      { "name": "The Coral-Is-Light Rule", "body": "The accent is treated as emitted light, not filled paint — glows, gradient text, hairline edge lines, hover radiance — rarely a large flat fill except on the primary CTA. Its job is to make the charcoal feel lit.", "section": "colors" },
+      { "name": "The No-Violet Rule", "body": "Violet is banned outright — it is the AI-template tell this brand rejects. Ambient washes are tinted rose or gold, never purple/blue. If any element reads as purple, it has broken the brand.", "section": "colors" },
+      { "name": "The Mono-For-Metadata Rule", "body": "JetBrains Mono is reserved for short, uppercase, tracked labels and numbers. It never sets a sentence.", "section": "typography" },
+      { "name": "The Split-Name Rule", "body": "The hero wordmark is always two treatments on one line: a coral gradient fill and an outlined stroke. It is the signature; don't flatten it.", "section": "typography" },
+      { "name": "The Flat-Until-Touched Rule", "body": "Cards, sections, and pills are flat at rest. Elevation is earned by interaction. A resting gray drop-shadow is prohibited; deepen the charcoal step instead.", "section": "elevation" },
+      { "name": "The Glow-Not-Gray Rule", "body": "State shadows are coral, not black-gray. Depth reads as light in the dark.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do treat coral (#F43F5E) as light — glows, edge hairlines, gradient fills, hover radiance — against disciplined charcoal.",
+      "Do build depth from the five-step charcoal ramp (#080808 → #212121); keep surfaces flat until touched.",
+      "Do make state shadows coral, not gray.",
+      "Do keep JetBrains Mono for short uppercase labels, tags, and numbers only.",
+      "Do honor prefers-reduced-motion: the robot, parallax, and marquee must degrade to a calm static state (WCAG AA).",
+      "Do keep body text at #F2EEE8/#8C8880 on charcoal for ≥4.5:1 contrast; use Deep Rose (#C4183C) for coral text on the light theme.",
+      "Do ship real motion as part of the build — it is the portfolio's argument."
+    ],
+    "donts": [
+      "Don't let this drift into a generic AI-generated landing template — no violet gradients as brand color, no glassmorphism-by-default, no identical icon-heading-text card grids.",
+      "Don't go corporate/enterprise stiff — no blue-gray palette, no boardroom neutrality.",
+      "Don't go boring or over-minimal — empty restraint reads as forgettable here.",
+      "Don't use violet or blue anywhere — not as an accent, dot, icon, gradient stop, or ambient wash. It reads as the AI-template default this brand rejects.",
+      "Don't set body copy or sentences in JetBrains Mono — mono is metadata only.",
+      "Don't add resting gray drop-shadows; deepen the charcoal step instead.",
+      "Don't flatten the split-name hero wordmark, or add a tracked mono eyebrow above every section.",
+      "Don't replace the 3D robot with a static image 'for performance' — code-split it instead; it is the signature."
+    ]
+  }
+}

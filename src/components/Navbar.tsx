@@ -101,12 +101,12 @@ export default function Navbar() {
             transition:       'background 0.3s ease, box-shadow 0.5s ease, border-color 0.3s ease',
           }}
         >
-          {/* ── Rose-to-violet tint layer ── */}
+          {/* ── Rose-to-gold tint layer ── */}
           <div
             className="absolute inset-0 rounded-full pointer-events-none"
             style={{
               background:
-                'linear-gradient(105deg, rgba(244,63,94,0.06) 0%, transparent 45%, rgba(139,92,246,0.05) 100%)',
+                'linear-gradient(105deg, rgba(244,63,94,0.06) 0%, transparent 45%, rgba(245,158,11,0.05) 100%)',
             }}
           />
 
