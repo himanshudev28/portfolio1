@@ -12,6 +12,10 @@
 
 [Live Demo](https://himanshudev1.vercel.app/) · [Features](#features) · [Flow](#site-flow) · [Tech Stack](#tech-stack) · [Run Locally](#getting-started)
 
+<br>
+
+<img src="docs/banner.jpg" width="840" alt="Portfolio v1 — React, Three.js, Framer Motion">
+
 </div>
 
 ---
