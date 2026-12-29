@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { ScrollLine, ScrollWords, useReducedMotion } from './ScrollFx'
 
 const EXP = [
   {
@@ -37,7 +38,17 @@ const EXP = [
   },
 ]
 
+/* Pops when the drawn line gets to it: the same height on screen where the line's tip travels */
+const lightUp = {
+  initial:     { opacity: 0.25, scale: 0.5 },
+  whileInView: { opacity: 1, scale: 1 },
+  viewport:    { once: true, margin: '0px 0px -28% 0px' },
+  transition:  { type: 'spring', duration: 0.5, bounce: 0.3 },
+}
+
 export default function Experience() {
+  const reduced = useReducedMotion()
+  const dot = reduced ? { ...lightUp, transition: { duration: 0 } } : lightUp
   return (
     <section id="experience" className="py-20 md:py-28 px-5 sm:px-6 md:px-12 bg-bg-base">
       <div className="max-w-[1200px] mx-auto">
@@ -49,7 +60,7 @@ export default function Experience() {
           <div className="section-chip">Career</div>
           <h2 className="font-display font-bold text-[clamp(2rem,3.5vw,3.2rem)]
                          tracking-[-0.025em] leading-[1.08] mb-3">
-            Where I've worked
+            <ScrollWords text="Where I've worked" />
           </h2>
           <p className="text-ink-sub text-[1rem] leading-[1.8] max-w-[400px] mb-16">
             Real-world experience across frontend, AI, and full-stack engineering.
@@ -58,6 +69,7 @@ export default function Experience() {
 
         {/* Timeline */}
         <div className="relative pl-6 md:pl-0 timeline-track">
+          <ScrollLine />
           {EXP.map((e, i) => (
             <motion.div
               key={e.company}
@@ -68,12 +80,10 @@ export default function Experience() {
                           py-9 ${i < EXP.length - 1 ? 'border-b border-white/[0.05]' : ''}`}
             >
               {/* Timeline dot */}
-              <div className="absolute left-0 top-[40px] -translate-x-[5px]
-                              md:relative md:left-auto md:top-auto md:translate-x-0
-                              md:flex md:flex-col md:pt-1 md:items-start">
-                <div className="flex items-center gap-3 md:flex-col md:items-start md:gap-2">
-                  <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${e.color}
-                                   shadow-[0_0_10px_currentColor]
+              <div className="md:flex md:flex-col md:pt-1 md:pl-5 md:items-start">
+                <div className="relative flex items-center gap-3 md:flex-col md:items-start md:gap-2">
+                  <motion.span {...dot} className={`w-2.5 h-2.5 rounded-full absolute -left-[29px] ${e.color}
+                                   text-rose-500 shadow-[0_0_10px_currentColor]
                                    md:hidden`} />
                   <span className="font-mono text-[0.68rem] tracking-[0.06em] text-ink-muted leading-snug">
                     {e.date}
@@ -85,7 +95,7 @@ export default function Experience() {
               <div className="md:border-l md:border-white/[0.06] md:pl-10">
                 {/* Top row with dot (desktop) */}
                 <div className="flex items-center gap-3 mb-1">
-                  <span className={`hidden md:block w-2 h-2 rounded-full shrink-0 ${e.color}`} />
+                  <motion.span {...dot} className={`hidden md:block w-2 h-2 rounded-full shrink-0 ${e.color}`} />
                   <div className="font-display font-bold text-[1.08rem] text-ink">{e.company}</div>
                 </div>
 

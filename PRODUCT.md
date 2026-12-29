@@ -29,7 +29,7 @@ A full-stack developer who ships real, working products with the craft and creat
 
 ## Brand Personality
 
-Playful, energetic, and inventive. The voice is confident and alive without being loud — motion, the procedural 3D robot, and the marquee exist to convey personality, not to decorate. It should feel like a real, creative person made this by hand and enjoyed doing it, not like a template someone filled in.
+Playful, energetic, and inventive. The voice is confident and alive without being loud — motion, the 3D dot portrait, and the marquee exist to convey personality, not to decorate. It should feel like a real, creative person made this by hand and enjoyed doing it, not like a template someone filled in.
 
 ## Anti-references
 
@@ -41,4 +41,4 @@ The site is the résumé — its own craft is the strongest evidence, so build i
 
 ## Accessibility & Inclusion
 
-Target WCAG AA: body text at ≥4.5:1 contrast, full keyboard navigability, and visible focus states (already present). Honor `prefers-reduced-motion` throughout — the 3D robot, parallax, and marquee must have a calm, non-punishing path for motion-sensitive visitors. Don't rely on color alone to convey meaning against the coral-rose accent.
+Target WCAG AA: body text at ≥4.5:1 contrast, full keyboard navigability, and visible focus states (already present). Honor `prefers-reduced-motion` throughout — the dot portrait, parallax, and marquee must have a calm, non-punishing path for motion-sensitive visitors. Don't rely on color alone to convey meaning against the coral-rose accent.

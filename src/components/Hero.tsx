@@ -1,7 +1,7 @@
-import { lazy, Suspense } from 'react'
-import { motion } from 'framer-motion'
-
-const Robot3D = lazy(() => import('./Robot3D'))
+import { useRef } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import DotField from './DotField'
+import { useReducedMotion } from './ScrollFx'
 
 const up = (delay = 0) => ({
   initial:    { opacity: 0, y: 24 },
@@ -10,16 +10,29 @@ const up = (delay = 0) => ({
 })
 
 const STATS = [
-  { num: '3+',   suffix: '',  label: 'Projects' },
+  { num: '6',    suffix: '',  label: 'Projects' },
   { num: '3',    suffix: '×', label: 'Internships' },
   { num: '8.5',  suffix: '',  label: 'CGPA' },
 ]
 
 export default function Hero() {
+  const ref     = useRef<HTMLElement>(null)
+  const reduced = useReducedMotion()
+  // 0 with the hero in place, 1 once it has scrolled away
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
+  const textY       = useTransform(scrollYProgress, [0, 1], [0, 70])
+  const textOpacity = useTransform(scrollYProgress, [0.25, 0.8], [1, 0])
+  const firstX      = useTransform(scrollYProgress, [0, 0.8], [0, -70])
+  const lastX       = useTransform(scrollYProgress, [0, 0.8], [0, 110])
+  const nearY       = useTransform(scrollYProgress, [0, 1], [0, -130])
+  const farY        = useTransform(scrollYProgress, [0, 1], [0, -50])
+  const hintOpacity = useTransform(scrollYProgress, [0, 0.12], [1, 0])
+
   return (
     <section
+      ref={ref}
       id="home"
-      className="relative min-h-dvh flex flex-col justify-center
+      className="relative min-h-dvh flex flex-col justify-center overflow-x-clip
                  pt-24 pb-16 md:pt-28 md:pb-20
                  px-5 sm:px-6 md:px-12 
                  dot-grid"
@@ -46,7 +59,7 @@ export default function Hero() {
         <div className="flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-6 xl:gap-14">
 
           {/* ── LEFT: Content ── */}
-          <div className="flex-1 min-w-0">
+          <motion.div className="flex-1 min-w-0" style={reduced ? { y: 0, opacity: 1 } : { y: textY, opacity: textOpacity }}>
 
             {/* Availability pill */}
             <motion.div {...up(0)} className="inline-flex items-center gap-2.5 mb-8
@@ -65,27 +78,29 @@ export default function Hero() {
               {...up(0.07)}
               className="font-display leading-[0.9] tracking-[-0.03em] mb-6"
             >
-              <span
+              <motion.span
                 className="block text-[clamp(40px,5.5vw,86px)] select-none"
                 style={{
-                  background: 'linear-gradient(90deg, #FDA4AF 0%, #F43F5E 50%, #FB7185 100%)',
+                  x: reduced ? 0 : firstX,
+                  background: 'var(--name-fill)',
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
                   backgroundClip: 'text',
                 }}
               >
                 HIMANSHU
-              </span>
-              <span
+              </motion.span>
+              <motion.span
                 className="block text-[clamp(40px,5.5vw,86px)] select-none"
                 style={{
+                  x: reduced ? 0 : lastX,
                   WebkitTextStroke: '1.5px var(--name-stroke)',
                   WebkitTextFillColor: 'transparent',
                   color: 'transparent',
                 }}
               >
                 SINGH
-              </span>
+              </motion.span>
             </motion.h1>
 
             {/* Role / Tagline */}
@@ -103,8 +118,8 @@ export default function Hero() {
               <a
                 href="#work"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full
-                           bg-rose-500 text-white font-medium text-[0.88rem]
-                           hover:bg-rose-400
+                           bg-rose-600 text-white font-medium text-[0.88rem]
+                           hover:bg-rose-500
                            hover:shadow-[0_8px_32px_rgba(244,63,94,0.55)]
                            transition-all duration-300 active:scale-95"
               >
@@ -142,34 +157,28 @@ export default function Hero() {
                 </div>
               ))}
             </motion.div>
-          </div>
+          </motion.div>
 
-          {/* ── RIGHT: 3D robot + floating cards (decorative) ── */}
+          {/* ── RIGHT: dot portrait + floating cards (decorative) ── */}
           <div className="relative flex-shrink-0
-                          w-full max-w-[260px] mx-auto h-[240px]
-                          sm:max-w-[320px] sm:h-[280px]
+                          w-full max-w-[330px] mx-auto h-[320px]
+                          sm:max-w-[380px] sm:h-[370px]
                           lg:max-w-none lg:w-[400px] xl:w-[480px]
                           lg:h-[500px] xl:h-[540px]"
                aria-hidden="true">
 
-            {/* Robot */}
+            {/* Interactive 3D dot field */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1.0, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full h-full"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="relative w-full h-full pointer-events-none"
             >
-              <Suspense fallback={
-                <div className="w-full h-full flex items-center justify-center">
-                  <div className="w-8 h-8 rounded-full border-2 border-rose-500 border-t-transparent
-                                  animate-spin" />
-                </div>
-              }>
-                <Robot3D />
-              </Suspense>
+              <DotField />
             </motion.div>
 
             {/* Floating badge — top-left */}
+            <motion.div className="absolute inset-0 pointer-events-none" style={{ y: reduced ? 0 : farY }}>
             <motion.div
               initial={{ opacity: 0, x: -16 }}
               animate={{ opacity: 1, x: 0 }}
@@ -188,8 +197,10 @@ export default function Hero() {
                 <div className="font-mono text-[0.6rem] text-ink-sub mt-0.5">Primary stack</div>
               </div>
             </motion.div>
+            </motion.div>
 
             {/* Floating badge — bottom-right */}
+            <motion.div className="absolute inset-0 pointer-events-none" style={{ y: reduced ? 0 : nearY }}>
             <motion.div
               initial={{ opacity: 0, x: 16 }}
               animate={{ opacity: 1, x: 0 }}
@@ -203,10 +214,11 @@ export default function Hero() {
               <span className="text-green-400 text-lg">✦</span>
               <div>
                 <div className="font-display font-bold text-[0.82rem] text-ink leading-none">
-                  3 Projects
+                  6 Projects
                 </div>
-                <div className="font-mono text-[0.6rem] text-ink-sub mt-0.5">In production</div>
+                <div className="font-mono text-[0.6rem] text-ink-sub mt-0.5">Built and live</div>
               </div>
+            </motion.div>
             </motion.div>
           </div>
 
@@ -219,11 +231,13 @@ export default function Hero() {
         animate={{ opacity: 1 }}
         transition={{ delay: 1.4, duration: 0.6 }}
         className="absolute bottom-7 left-1/2 -translate-x-1/2
-                   flex flex-col items-center gap-1.5 text-ink-muted"
+                   hidden lg:flex flex-col items-center gap-1.5 text-ink-muted"
         aria-hidden
       >
-        <span className="font-mono text-[0.58rem] tracking-[0.18em] uppercase">Scroll</span>
-        <div className="w-px h-7 bg-gradient-to-b from-rose-500/60 to-transparent" />
+        <motion.div className="flex flex-col items-center gap-1.5" style={{ opacity: hintOpacity }}>
+          <span className="font-mono text-[0.58rem] tracking-[0.18em] uppercase">Scroll</span>
+          <div className="w-px h-7 bg-gradient-to-b from-rose-500/60 to-transparent" />
+        </motion.div>
       </motion.div>
     </section>
   )

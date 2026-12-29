@@ -91,10 +91,10 @@
   ],
   "narrative": {
     "northStar": "The After-Hours Arcade",
-    "overview": "A portfolio built at night. The surface is near-black charcoal, and everything that matters glows — a coral-rose accent that behaves like light, not paint. A procedural 3D robot idles in the hero, floating badges drift, a tech marquee tickers past, and a shimmer sweeps the nav pill on hover. The energy is playful and inventive: a creative engineer showing they build things that feel alive. The design is itself the argument — 'a creative engineer, not a generic dev.' The system runs on one strong idea — coral light on charcoal — and refuses to hedge it, staying disciplined and dark so the accent reads as radiance.",
+    "overview": "A portfolio built at night. The surface is near-black charcoal, and everything that matters glows — a coral-rose accent that behaves like light, not paint. A 3D portrait made of dots watches from the hero, floating badges drift, a tech marquee tickers past, and a shimmer sweeps the nav pill on hover. The energy is playful and inventive: a creative engineer showing they build things that feel alive. The design is itself the argument — 'a creative engineer, not a generic dev.' The system runs on one strong idea — coral light on charcoal — and refuses to hedge it, staying disciplined and dark so the accent reads as radiance.",
     "keyCharacteristics": [
       "Coral-rose (#F43F5E) treated as light — glows, edge lines, gradient fills — on a pure charcoal base.",
-      "Motion is structural: 3D robot, parallax, floating badges, hover glows, marquee.",
+      "Motion is structural: dot portrait, scroll-driven reveals, parallax, floating badges, hover glows, marquee.",
       "Syne display + Inter body + JetBrains Mono labels; pills and generous radii.",
       "Dark by default, with a full warm-paper light theme (never cream).",
       "Bento project grid: one featured card spans two columns; the rest read as a set."
@@ -112,7 +112,7 @@
       "Do build depth from the five-step charcoal ramp (#080808 → #212121); keep surfaces flat until touched.",
       "Do make state shadows coral, not gray.",
       "Do keep JetBrains Mono for short uppercase labels, tags, and numbers only.",
-      "Do honor prefers-reduced-motion: the robot, parallax, and marquee must degrade to a calm static state (WCAG AA).",
+      "Do honor prefers-reduced-motion: the dot portrait, parallax, and marquee must degrade to a calm static state (WCAG AA).",
       "Do keep body text at #F2EEE8/#8C8880 on charcoal for ≥4.5:1 contrast; use Deep Rose (#C4183C) for coral text on the light theme.",
       "Do ship real motion as part of the build — it is the portfolio's argument."
     ],
@@ -124,7 +124,7 @@
       "Don't set body copy or sentences in JetBrains Mono — mono is metadata only.",
       "Don't add resting gray drop-shadows; deepen the charcoal step instead.",
       "Don't flatten the split-name hero wordmark, or add a tracked mono eyebrow above every section.",
-      "Don't replace the 3D robot with a static image 'for performance' — code-split it instead; it is the signature."
+      "Don't replace the dot portrait with a static image 'for performance' — it is the signature, and it already pauses off-screen."
     ]
   }
 }

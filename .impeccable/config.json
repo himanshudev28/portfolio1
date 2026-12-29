@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-29T11:58:03.094Z",
+        "reason": "DESIGN.md: Inter is the documented body font, paired with Syne display"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/index.css"
+        ],
+        "createdAt": "2026-12-29T11:58:03.110Z",
+        "reason": "DESIGN.md Coral-Is-Light Rule: gradient text is a documented accent treatment"
+      }
+    ]
+  }
+}

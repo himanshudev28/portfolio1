@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { ScrollRise, ScrollWords } from './ScrollFx'
 
 const ITEMS = [
   {
@@ -33,7 +34,7 @@ const ITEMS = [
 
 export default function Achievements() {
   return (
-    <section className="py-20 md:py-28 px-5 sm:px-6 md:px-12 bg-bg-base">
+    <section id="achievements" className="py-20 md:py-28 px-5 sm:px-6 md:px-12 bg-bg-base">
       <div className="max-w-[1200px] mx-auto">
 
         <motion.div
@@ -43,7 +44,7 @@ export default function Achievements() {
           <div className="section-chip">Recognition</div>
           <h2 className="font-display font-bold text-[clamp(2rem,3.5vw,3.2rem)]
                          tracking-[-0.025em] leading-[1.08] mb-3">
-            Beyond the code
+            <ScrollWords text="Beyond the code" />
           </h2>
           <p className="text-ink-sub text-[1rem] leading-[1.8] max-w-[380px] mb-14">
             Activities and achievements that round out the engineering work.
@@ -52,12 +53,9 @@ export default function Achievements() {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {ITEMS.map(({ emoji, accent, iconBg, title, desc }, i) => (
-            <motion.div
-              key={title}
-              initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className={`group relative grad-border p-6 overflow-hidden
+            <ScrollRise key={title} lag={i / 3}>
+            <div
+              className={`group relative h-full grad-border p-6 overflow-hidden
                           transition-all duration-300 hover:-translate-y-1`}
             >
               {/* Gradient top accent on hover */}
@@ -78,7 +76,8 @@ export default function Achievements() {
                 </div>
                 <div className="text-[0.83rem] text-ink-sub leading-[1.7]">{desc}</div>
               </div>
-            </motion.div>
+            </div>
+            </ScrollRise>
           ))}
         </div>
       </div>

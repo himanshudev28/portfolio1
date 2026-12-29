@@ -1,13 +1,22 @@
 import type React from 'react'
 import { motion } from 'framer-motion'
+import { ScrollRise, ScrollWords } from './ScrollFx'
 
-const PROJECTS = [
+type Project = {
+  num: string; title: string; badge: string; badgeClass: string
+  liveUrl: string; repo: string
+  desc: string; bullets: string[]; tags: string[]; featured: boolean
+  glowColor: string; overlayFrom: string; overlayTo: string; hoverBorder: string
+}
+
+const PROJECTS: Project[] = [
   {
     num: '01',
     title: 'SeatSync',
     badge: 'Team · Live',
     badgeClass: 'text-emerald-400 bg-emerald-400/10 border-emerald-500/20',
     liveUrl: 'https://seat-sync-five.vercel.app/',
+    repo: 'seat-sync',
     desc: 'A full-stack event ticketing platform with real-time interactive seat selection, conflict-safe 10-minute holds, and a complete admin dashboard for event management and revenue analytics.',
     bullets: [
       'Interactive seat maps with conflict-safe 10-minute timed holds',
@@ -28,6 +37,7 @@ const PROJECTS = [
     badge: 'Solo · Live',
     badgeClass: 'text-amber-400 bg-amber-400/10 border-amber-500/20',
     liveUrl: 'https://inkwell-spark-64.lovable.app/',
+    repo: 'chapterwave',
     desc: 'AI-powered eBook writing platform where authors create, organize, and publish books in a rich Markdown editor with drag-and-drop chapter management.',
     bullets: [
       'Drag-and-drop chapters with live Markdown preview',
@@ -47,6 +57,7 @@ const PROJECTS = [
     badge: 'Solo · Vercel',
     badgeClass: 'text-rose-400 bg-rose-400/10 border-rose-500/20',
     liveUrl: 'https://friedandcrispy.vercel.app/',
+    repo: 'friedandcrispy',
     desc: 'Modern responsive restaurant website with immersive landing and rich menu showcase, deployed on Vercel with mobile-first reusable components.',
     bullets: [
       'Mobile-first reusable UI components',
@@ -59,6 +70,31 @@ const PROJECTS = [
     overlayFrom: 'from-rose-600/[0.06]',
     overlayTo: 'to-orange-500/[0.03]',
     hoverBorder: 'hover:border-rose-500/30',
+  },
+]
+
+/* Kept apart from the web work on purpose: these native apps were built mainly with AI tools. */
+const AI_BUILT = [
+  {
+    title: 'DroidDock',
+    platform: 'Mac + Android',
+    repo: 'MacDroid',
+    url: 'https://himanshudev28.github.io/DroidDockWebsite/',
+    desc: 'Puts your Android notifications, clipboard, files, messages and calls on your Mac over local Wi-Fi. Pair once with a QR code, no account.',
+  },
+  {
+    title: 'Kharcha',
+    platform: 'Android',
+    repo: 'kharcha',
+    url: 'https://himanshudev28.github.io/kharcha/',
+    desc: 'Private expense tracker for India. Reads bank SMS and UPI alerts on the phone and shows where the month went. No cloud, no bank login.',
+  },
+  {
+    title: 'FastDrop',
+    platform: 'Phone, TV, Mac, PC',
+    repo: 'FastDrop',
+    url: 'https://himanshudev28.github.io/FastDrop/',
+    desc: 'Offline file sharing between phones, TVs, computers and any browser. About 46 MB/s phone to Mac on a 5 GHz hotspot.',
   },
 ]
 
@@ -78,14 +114,6 @@ function GithubIcon() {
   )
 }
 
-const card = {
-  hidden:  { opacity: 0, y: 28 },
-  visible: (i: number) => ({
-    opacity: 1, y: 0,
-    transition: { duration: 0.65, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }
-  }),
-}
-
 export default function Projects() {
   return (
     <section id="work" className="py-20 md:py-28 px-5 sm:px-6 md:px-12">
@@ -99,30 +127,27 @@ export default function Projects() {
           <div className="section-chip">Selected Work</div>
           <h2 className="font-display font-bold text-[clamp(2rem,3.5vw,3.2rem)]
                          tracking-[-0.025em] leading-[1.08] mb-3">
-            Things I've built
+            <ScrollWords text="Things I've built" />
           </h2>
           <p className="text-ink-sub text-[1rem] leading-[1.8] max-w-[420px] mb-14">
-            Production-deployed apps solving real problems — from event management
-            to AI-powered publishing.
+            Production-deployed web apps, from event ticketing to AI-powered publishing.
           </p>
         </motion.div>
 
         {/* Bento grid */}
         <div className="grid gap-4 md:grid-cols-2">
           {PROJECTS.map((p, i) => (
-            <motion.article
+            <ScrollRise
               key={p.title}
-              custom={i}
-              variants={card}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: '-50px' }}
+              className={p.featured ? 'md:col-span-2' : ''}
+              lag={!p.featured && !PROJECTS[i - 1]?.featured ? 1 : 0}
+            >
+            <article
               style={{ '--glow': p.glowColor } as React.CSSProperties}
-              className={`group relative bg-bg-card border border-white/[0.07] rounded-2xl
+              className={`group relative h-full bg-bg-card border border-white/[0.07] rounded-2xl
                           overflow-hidden transition-all duration-300
                           hover:-translate-y-1 ${p.hoverBorder}
-                          hover:shadow-[0_0_60px_var(--glow),0_20px_50px_rgba(0,0,0,0.6)]
-                          ${p.featured ? 'md:col-span-2' : ''}`}
+                          hover:shadow-[0_0_60px_var(--glow),0_20px_50px_rgba(0,0,0,0.6)]`}
             >
               {/* Inner gradient overlay — fades in on hover */}
               <div className={`absolute inset-0 opacity-0 group-hover:opacity-100
@@ -167,7 +192,7 @@ export default function Projects() {
                     {/* Action links */}
                     <div className="flex items-center gap-5">
                       <a
-                        href="https://github.com/himanshudev28"
+                        href={`https://github.com/himanshudev28/${p.repo}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5
@@ -220,7 +245,44 @@ export default function Projects() {
                   </ul>
                 )}
               </div>
-            </motion.article>
+            </article>
+            </ScrollRise>
+          ))}
+        </div>
+
+        {/* AI-built apps */}
+        <h3 className="mt-16 mb-2 font-display font-bold text-[1.35rem] tracking-[-0.01em]">
+          Also built, with AI
+        </h3>
+        <p className="text-ink-sub text-[0.88rem] leading-[1.8] max-w-[520px] mb-6">
+          Phone and desktop apps I made using AI coding tools. All three are free to try.
+        </p>
+        <div className="grid gap-4 md:grid-cols-3">
+          {AI_BUILT.map((p, i) => (
+            <ScrollRise key={p.title} lag={i / 2}>
+              <article className="h-full flex flex-col bg-bg-card border border-white/[0.07] rounded-2xl p-5
+                                  transition-colors duration-300 hover:border-rose-500/30">
+                <div className="flex items-baseline justify-between gap-3 mb-3">
+                  <h4 className="font-display font-bold text-[1.05rem] text-ink">{p.title}</h4>
+                  <span className="font-mono text-[0.62rem] tracking-[0.06em] text-ink-muted text-right">
+                    {p.platform}
+                  </span>
+                </div>
+                <p className="text-ink-sub text-[0.85rem] leading-[1.75] mb-5">{p.desc}</p>
+                <div className="mt-auto flex items-center gap-5 font-mono text-[0.68rem] tracking-[0.08em] uppercase">
+                  <a href={`https://github.com/himanshudev28/${p.repo}`} target="_blank" rel="noopener noreferrer"
+                     aria-label={`${p.title} on GitHub`}
+                     className="inline-flex items-center gap-1.5 text-ink-sub hover:text-ink transition-colors duration-200">
+                    <GithubIcon /> GitHub
+                  </a>
+                  <a href={p.url} target="_blank" rel="noopener noreferrer"
+                     aria-label={`${p.title} website`}
+                     className="inline-flex items-center gap-1.5 text-rose-400 hover:text-rose-300 transition-colors duration-200">
+                    <ArrowIcon /> Website
+                  </a>
+                </div>
+              </article>
+            </ScrollRise>
           ))}
         </div>
 

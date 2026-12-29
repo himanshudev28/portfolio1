@@ -29,10 +29,6 @@ export default {
           '0%, 100%': { opacity: '1' },
           '50%':       { opacity: '0.25' },
         },
-        ticker: {
-          from: { transform: 'translateX(0)' },
-          to:   { transform: 'translateX(-50%)' },
-        },
         floatY: {
           '0%, 100%': { transform: 'translateY(0px)' },
           '50%':       { transform: 'translateY(-10px)' },
@@ -51,7 +47,6 @@ export default {
       },
       animation: {
         breathe:  'breathe 2.4s ease-in-out infinite',
-        ticker:   'ticker 28s linear infinite',
         floatY:   'floatY 5s ease-in-out infinite',
         fadeUp:   'fadeUp 0.7s cubic-bezier(.22,1,.36,1) both',
         spinSlow: 'spinSlow 10s linear infinite',

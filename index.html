@@ -5,6 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Himanshu Singh — Full Stack Developer building production-ready web applications with React, TypeScript, and Node.js." />
     <title>Himanshu Singh · Full Stack Developer</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://himanshudev1.vercel.app/" />
+
+    <!-- Link preview (LinkedIn, WhatsApp, X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://himanshudev1.vercel.app/" />
+    <meta property="og:title" content="Himanshu Singh · Full Stack Developer" />
+    <meta property="og:description" content="Production-ready web apps with React, TypeScript and Node.js. See the work and live demos." />
+    <meta property="og:image" content="https://himanshudev1.vercel.app/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Himanshu Singh, Full Stack Developer, beside a portrait made of glowing dots" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <!-- Fonts: Syne (display) · Inter (body) · JetBrains Mono (code) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,8 +26,63 @@
       href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Before the first paint: saved theme, and skip the intro if it already played in this tab -->
+    <script>
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'light') document.documentElement.classList.add('light')
+        if (sessionStorage.getItem('intro')) document.documentElement.classList.add('seen')
+      } catch (e) {}
+    </script>
+
+    <!-- Loading intro: code braces hold a wave of dots, then open like curtains. Inline, so it shows before the app
+         arrives; src/main.tsx adds .open and removes it. -->
+    <style>
+      #intro { position: fixed; inset: 0; z-index: 1000; overflow: hidden; --bg: #080808; --edge: rgba(244,63,94,.55); color: #FB7185; }
+      .light #intro { --bg: #F8F7F5; --edge: rgba(225,29,72,.45); color: #E11D48; }
+      .seen #intro { display: none; }
+      #intro .half { position: absolute; top: 0; bottom: 0; width: 50.1%; background: var(--bg); transition: transform .85s cubic-bezier(.77,0,.175,1); }
+      #intro .half:first-child { left: 0; }
+      #intro .half:nth-child(2) { right: 0; }
+      /* A glowing edge on each curtain, seen only once they part */
+      #intro .half::after { content: ''; position: absolute; top: 0; bottom: 0; width: 1px; opacity: 0; transition: opacity .25s ease;
+        background: linear-gradient(transparent, var(--edge) 30%, var(--edge) 70%, transparent); }
+      #intro .half:first-child::after { right: 0; }
+      #intro .half:nth-child(2)::after { left: 0; }
+      #intro svg { position: absolute; top: 50%; width: 34px; height: 92px; margin-top: -46px; fill: none; stroke: currentColor;
+        stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 12px var(--edge)); }
+      #intro .half:first-child svg { right: 62px; animation: intro-left .6s cubic-bezier(.23,1,.32,1) both; }
+      #intro .half:nth-child(2) svg { left: 62px; animation: intro-right .6s cubic-bezier(.23,1,.32,1) both; }
+      #intro path { stroke-dasharray: 1; animation: intro-draw .7s cubic-bezier(.23,1,.32,1) both; }
+      #intro .dots { position: absolute; left: 50%; top: 50%; display: flex; gap: 10px; transform: translate(-50%, -50%);
+        transition: opacity .2s ease, transform .3s cubic-bezier(.23,1,.32,1); }
+      #intro .dots i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: intro-wave 1.1s ease-in-out infinite both; }
+      #intro .dots i:nth-child(2) { animation-delay: .1s } #intro .dots i:nth-child(3) { animation-delay: .2s }
+      #intro .dots i:nth-child(4) { animation-delay: .3s } #intro .dots i:nth-child(5) { animation-delay: .4s }
+      #intro.open { pointer-events: none; }
+      #intro.open .half:first-child { transform: translateX(-100%); }
+      #intro.open .half:nth-child(2) { transform: translateX(100%); }
+      #intro.open .half::after { opacity: 1; }
+      #intro.open .dots { opacity: 0; transform: translate(-50%, -50%) scale(1.8); }
+      @keyframes intro-left  { from { opacity: 0; transform: translateX(44px); } }
+      @keyframes intro-right { from { opacity: 0; transform: translateX(-44px); } }
+      @keyframes intro-draw  { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+      @keyframes intro-wave  { 0%, 60%, 100% { transform: none; opacity: .3; } 30% { transform: translateY(-11px); opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) {
+        #intro * { animation: none !important; }
+        #intro { transition: opacity .2s ease !important; }
+        #intro.open { opacity: 0; }
+        #intro.open .half, #intro.open .dots { transition: none; }
+        #intro.open .half:first-child, #intro.open .half:nth-child(2) { transform: none; }
+      }
+    </style>
   </head>
   <body>
+    <div id="intro" role="status" aria-label="Loading">
+      <div class="half"><svg viewBox="0 0 34 92" aria-hidden="true"><path pathLength="1" d="M31 3C17 3 17 11 17 21v11c0 9-4 14-14 14 10 0 14 5 14 14v11c0 10 0 18 14 18" /></svg></div>
+      <div class="half"><svg viewBox="0 0 34 92" aria-hidden="true"><path pathLength="1" d="M3 3c14 0 14 8 14 18v11c0 9 4 14 14 14-10 0-14 5-14 14v11c0 10 0 18-14 18" /></svg></div>
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

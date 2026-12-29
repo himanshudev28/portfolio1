@@ -29,12 +29,24 @@ function MoonIcon() {
 export default function Navbar() {
   const [scrolled, setScrolled]   = useState(false)
   const [menuOpen, setMenu]       = useState(false)
+  const [active, setActive]       = useState('')
   const shimmerRef                = useRef<HTMLDivElement>(null)
   const { theme, toggle }         = useTheme()
   const isDark                    = theme === 'dark'
 
   useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 40)
+    const fn = () => {
+      setScrolled(window.scrollY > 40)
+      // Mark the section across the middle of the screen, or the last one at the page end:
+      // on a tall screen Contact never gets as far as the middle
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+      const middle = window.innerHeight / 2
+      const current = [...document.querySelectorAll('section[id]')].find((s) => {
+        const r = s.getBoundingClientRect()
+        return r.top <= middle && r.bottom > middle
+      })
+      setActive(atEnd ? '#contact' : current ? `#${current.id}` : '')
+    }
     fn()
     window.addEventListener('scroll', fn, { passive: true })
     return () => window.removeEventListener('scroll', fn)
@@ -133,7 +145,7 @@ export default function Navbar() {
                        px-4 py-1.5 mr-1 rounded-full
                        hover:bg-white/[0.05] transition-all duration-200"
             style={{
-              background:           'linear-gradient(135deg, #FDA4AF, #F43F5E)',
+              background:           'var(--name-fill)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor:  'transparent',
               backgroundClip:       'text',
@@ -148,12 +160,21 @@ export default function Navbar() {
               <li key={label}>
                 <a
                   href={href}
-                  className="px-4 py-1.5 rounded-full
+                  aria-current={active === href ? 'location' : undefined}
+                  className={`relative block px-4 py-1.5 rounded-full
                              font-mono text-[0.67rem] tracking-[0.09em] uppercase
-                             text-ink-sub hover:text-ink hover:bg-white/[0.06]
-                             transition-all duration-200"
+                             ${active === href ? 'text-ink' : 'text-ink-sub'} hover:text-ink hover:bg-white/[0.06]
+                             transition-colors duration-200`}
                 >
-                  {label}
+                  {active === href && (
+                    <motion.span
+                      layoutId="nav-active"
+                      transition={{ type: 'spring', duration: 0.5, bounce: 0.15 }}
+                      className="absolute inset-0 rounded-full bg-rose-500/[0.14] border border-rose-500/30"
+                      aria-hidden
+                    />
+                  )}
+                  <span className="relative">{label}</span>
                 </a>
               </li>
             ))}
@@ -178,8 +199,8 @@ export default function Navbar() {
             className="relative z-10 hidden md:inline-flex items-center
                        ml-1 px-4 py-1.5 rounded-full
                        font-mono text-[0.67rem] tracking-[0.08em] uppercase
-                       bg-rose-500 text-white
-                       hover:bg-rose-400
+                       bg-rose-600 text-white
+                       hover:bg-rose-500
                        hover:shadow-[0_4px_20px_rgba(244,63,94,0.55)]
                        transition-all duration-200"
           >
@@ -266,9 +287,9 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: links.length * 0.06 }}
               className="mt-4 px-8 py-3 rounded-full
-                         bg-rose-500 text-white font-mono text-sm
+                         bg-rose-600 text-white font-mono text-sm
                          tracking-widest uppercase
-                         hover:bg-rose-400 transition-colors"
+                         hover:bg-rose-500 transition-colors"
             >
               Hire Me
             </motion.a>

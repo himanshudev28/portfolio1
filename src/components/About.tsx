@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { ScrollFocus, ScrollRise, ScrollWords } from './ScrollFx'
 
 const SKILLS: { label: string; items: { name: string; hot?: boolean }[] }[] = [
   {
@@ -56,33 +57,30 @@ export default function About() {
           <div className="section-chip">About</div>
           <h2 className="font-display font-bold text-[clamp(2rem,3.5vw,3.2rem)]
                          tracking-[-0.025em] leading-[1.08] mb-14">
-            Who I am
+            <ScrollWords text="Who I am" />
           </h2>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-14 md:gap-20">
 
           {/* ── Bio column ── */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col gap-5"
-          >
+          <div className="flex flex-col gap-5">
             {[
-              <>I'm a <strong className="text-ink font-medium">final-year B.Tech student</strong> from
+              <>I'm a <strong className="text-ink font-medium">full-stack developer</strong> from
                 Bareilly, India, building full-stack web apps that ship to production. I care about the
                 entire lifecycle — architecture to the UI detail that makes someone say "this just works."</>,
               <>My stack centers on <strong className="text-ink font-medium">React, TypeScript, and
                 Node.js</strong>, with Supabase and MongoDB on the data layer. Every project is a product
                 problem first.</>,
-              <>Outside the browser I've <strong className="text-ink font-medium">won a robotics
+              <>Outside the browser I've <strong className="text-ink font-medium">won 2nd prize in a robotics
                 competition</strong> (custom Bluetooth RC car), led creative direction at my college's{' '}
                 <strong className="text-ink font-medium">Innovation Cell</strong>, and served on the{' '}
                 <strong className="text-ink font-medium">Tech Committee</strong>.</>,
-              <><span className="text-rose-400">Open to internships and full-time roles</span> starting
-                2026.</>,
+              <><span className="text-rose-400">Open to full-time roles and internships</span> now.</>,
             ].map((para, i) => (
-              <p key={i} className="text-ink-sub text-[0.97rem] leading-[1.9]">{para}</p>
+              <ScrollFocus key={i}>
+                <p className="text-ink-sub text-[0.97rem] leading-[1.9]">{para}</p>
+              </ScrollFocus>
             ))}
 
             {/* Education/Cert cards */}
@@ -121,16 +119,12 @@ export default function About() {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* ── Skills column ── */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col gap-7"
-          >
+          <div className="flex flex-col gap-7">
             {SKILLS.map(({ label, items }) => (
-              <div key={label}>
+              <ScrollRise key={label}>
                 <div className="font-mono text-[0.62rem] tracking-[0.16em] uppercase
                                 text-ink-muted mb-3 flex items-center gap-2">
                   <span className="w-3 h-px bg-rose-500/60" />
@@ -151,9 +145,9 @@ export default function About() {
                     </span>
                   ))}
                 </div>
-              </div>
+              </ScrollRise>
             ))}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

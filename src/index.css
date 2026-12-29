@@ -10,6 +10,9 @@
   --rose-glow:   rgba(244, 63, 94, 0.18);
   --gold:        #F59E0B;
 
+  /* HIMANSHU gradient fill */
+  --name-fill: linear-gradient(90deg, #FDA4AF 0%, #F43F5E 50%, #FB7185 100%);
+
   /* SINGH outlined-text stroke */
   --name-stroke: rgba(251, 113, 133, 0.30);
 
@@ -26,7 +29,8 @@
 
 /* ── Light theme overrides ── */
 html.light {
-  --name-stroke: rgba(244, 63, 94, 0.50);
+  --name-fill: linear-gradient(90deg, #C4183C 0%, #F43F5E 55%, #E11D48 100%);
+  --name-stroke: rgba(225, 29, 72, 0.60);
 
   --bg-deep:    248 247 245;
   --bg-base:    252 251 249;
@@ -81,18 +85,6 @@ html.light .dot-grid {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-
-.gradient-text-soft {
-  background: linear-gradient(135deg, #F2EEE8 0%, #A09890 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-html.light .gradient-text-soft {
-  background: linear-gradient(135deg, #0F0C09 0%, #55504C 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
 }
 
 /* ── Glass card ── */
@@ -189,7 +181,7 @@ html.light .tag {
   border-color: rgba(0,0,0,0.10);
 }
 html.light .tag:hover {
-  color: #E11D48;
+  color: #C4183C;
   border-color: rgba(244,63,94,0.40);
 }
 
@@ -292,5 +284,23 @@ html.light .hover\:bg-rose-950\/30:hover { background-color: rgba(244,63,94,0.14
 /* ── Rose text: light pinks → readable on cream ── */
 html.light .text-rose-300              { color: #C4183C; }
 html.light .hover\:text-rose-300:hover { color: #C4183C; }
-html.light .text-rose-400              { color: #E11D48; }
+html.light .text-rose-400              { color: #C4183C; }
 html.light .hover\:text-rose-400:hover { color: #C4183C; }
+
+/* ── Accent text that was tuned for charcoal → darker on paper (WCAG AA) ── */
+html.light .section-chip       { color: #C4183C; }
+html.light .text-emerald-400   { color: #047857; }
+html.light .text-green-400     { color: #047857; }
+html.light .text-amber-400     { color: #92400E; }
+html.light .text-rose-400\/80  { color: #C4183C; }
+html.light .text-rose-300\/80  { color: #C4183C; }
+html.light .text-amber-400\/80 { color: #92400E; }
+html.light .gradient-text {
+  background-image: linear-gradient(90deg, #C4183C 0%, #F43F5E 55%, #E11D48 100%);
+}
+
+/* The light border overrides above outrank Tailwind's hover classes, so restate the accent hovers */
+html.light .hover\:border-rose-500\/30:hover  { border-color: rgba(225,29,72,0.35); }
+html.light .hover\:border-rose-500\/40:hover  { border-color: rgba(225,29,72,0.45); }
+html.light .hover\:border-rose-500\/45:hover  { border-color: rgba(225,29,72,0.50); }
+html.light .hover\:border-amber-500\/30:hover { border-color: rgba(180,83,9,0.40); }

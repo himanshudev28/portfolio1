@@ -1,6 +1,6 @@
 ---
 name: Himanshu Singh — Portfolio
-description: A coral-on-charcoal developer portfolio with a procedural 3D robot, glow-lit interactions, and playful, energetic motion.
+description: A coral-on-charcoal developer portfolio with an interactive 3D dot portrait, glow-lit interactions, and playful, energetic motion.
 colors:
   rose: "#F43F5E"
   rose-lit: "#FB7185"
@@ -103,7 +103,7 @@ components:
 
 **Creative North Star: "The After-Hours Arcade"**
 
-This is a portfolio built at night. The surface is near-black charcoal, and everything that matters glows: a coral-rose accent that behaves like light, not paint. A procedural 3D robot idles in the hero, floating badges drift, a tech marquee tickers past, and a custom shimmer sweeps the nav pill on hover. The energy is playful and inventive — a creative engineer showing that they build things that feel *alive*, not a template someone filled in. Restraint is not the goal here; presence is. The design is itself the argument: "a creative engineer, not a generic dev."
+This is a portfolio built at night. The surface is near-black charcoal, and everything that matters glows: a coral-rose accent that behaves like light, not paint. A 3D portrait made of dots watches from the hero, floating badges drift, a tech marquee tickers past, and a custom shimmer sweeps the nav pill on hover. The energy is playful and inventive — a creative engineer showing that they build things that feel *alive*, not a template someone filled in. Restraint is not the goal here; presence is. The design is itself the argument: "a creative engineer, not a generic dev."
 
 The system runs on one strong idea — **coral light on charcoal** — and refuses to hedge it. Rose is used generously as glow, edge lines, hover states, and gradient fills, while the base stays disciplined and dark so the accent reads as radiance. Type is confident and geometric (Syne) over calm humanist body (Inter), with a monospace (JetBrains Mono) reserved for labels and metadata to signal "engineer" without costume. Motion is a first-class material, not decoration: reveals, parallax, floating cards, and glow-on-hover are woven into the build. A light theme exists (warm off-white, not cream) and mirrors every treatment as dark-on-paper.
 
@@ -111,7 +111,7 @@ This system explicitly rejects the **generic AI-generated landing template** —
 
 **Key Characteristics:**
 - Coral-rose (`#F43F5E`) treated as light — glows, edge lines, gradient fills — on a pure charcoal base.
-- Motion is structural: 3D robot, parallax, floating badges, hover glows, marquee.
+- Motion is structural: dot portrait, scroll-driven reveals, parallax, floating badges, hover glows, marquee.
 - Syne display + Inter body + JetBrains Mono labels; pills and generous radii.
 - Dark by default, with a full warm-paper light theme (never cream).
 - Bento project grid: one featured card spans two columns; the rest read as a set.
@@ -211,8 +211,8 @@ Surfaces are **flat and tonal at rest**; depth comes from the five-step charcoal
 ### Forms / Inputs
 No text inputs exist — contact is a `mailto:` email CTA plus social pills. If a form is added later, follow the ghost-button treatment: charcoal surface fill, hairline border, coral focus glow, pill or 12px radius.
 
-### Signature Component: The Procedural Robot
-A `@react-three/fiber` robot built entirely from Three.js primitives (no model files), lazy-loaded via `React.lazy` + `Suspense`, with mouse-tracked head/body rotation and spring lerp. It is the centerpiece proof of "creative engineer." Its Suspense fallback is a coral spinner. Treat it as load-critical personality, not an optional flourish.
+### Signature Component: The Dot Portrait
+Himanshu's photo as 6,500 dots with real depth, drawn in raw WebGL (`DotField.tsx`, `portrait.ts`). Dots pushed off the face by a cursor or finger, or by scrolling away, turn into code characters (`{ } < / >`) and spring back. On dark the dots are the light in the photo; on light they are the ink. Reduced motion shows the still portrait; without WebGL a 2D canvas draws it. It is the centerpiece proof of "creative engineer"; the face must always be recognisable at rest.
 
 ## 6. Do's and Don'ts
 
@@ -221,7 +221,7 @@ A `@react-three/fiber` robot built entirely from Three.js primitives (no model f
 - **Do** build depth from the five-step charcoal ramp (`#080808 → #212121`); keep surfaces flat until touched.
 - **Do** make state shadows coral, not gray (`0 8px 32px rgba(244,63,94,0.55)` and kin).
 - **Do** keep JetBrains Mono for short uppercase labels, tags, and numbers only.
-- **Do** honor `prefers-reduced-motion`: the global reset kills durations; the robot, parallax, and marquee must degrade to a calm static state (WCAG AA).
+- **Do** honor `prefers-reduced-motion`: the global reset kills durations; the dot portrait, parallax, and marquee must degrade to a calm static state (WCAG AA).
 - **Do** keep body text at `#F2EEE8`/`#8C8880` on charcoal for ≥4.5:1 contrast; use Deep Rose (`#C4183C`) for coral text on the light theme.
 - **Do** ship real motion as part of the build — reveals, floating badges, hover glows — it *is* the portfolio's argument.
 
@@ -233,4 +233,4 @@ A `@react-three/fiber` robot built entirely from Three.js primitives (no model f
 - **Don't** set body copy or sentences in JetBrains Mono — mono is metadata only.
 - **Don't** add resting gray drop-shadows; if a surface needs separation at rest, deepen its charcoal step.
 - **Don't** flatten the split-name hero wordmark to a single fill, or add a tracked mono eyebrow above *every* section — the one `.section-chip` device is the sanctioned kicker, not a per-section reflex.
-- **Don't** replace the 3D robot with a static image "for performance" — code-split it instead; it is the signature.
+- **Don't** replace the dot portrait with a static image "for performance" — it is the signature, and it already pauses off-screen.

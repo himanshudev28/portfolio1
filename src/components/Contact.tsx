@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { ScrollFocus } from './ScrollFx'
 
 const SOCIALS = [
   {
@@ -60,16 +61,16 @@ export default function Contact() {
           <span className="w-10 h-px bg-gradient-to-l from-transparent to-rose-500/60" />
         </motion.div>
 
-        <motion.h2
-          initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }} transition={{ duration: 0.65, delay: 0.08 }}
+        <ScrollFocus from={0.8} early>
+        <h2
           className="font-display font-bold text-[clamp(2.2rem,4.5vw,3.8rem)]
                      tracking-[-0.03em] leading-[1.06] mb-5"
         >
           Ready to build{' '}
           <span className="gradient-text">something</span>
           <br />together?
-        </motion.h2>
+        </h2>
+        </ScrollFocus>
 
         <motion.p
           initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }}
